@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苍穹航线 Skyward Courier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+  <!-- ======= top bar (menus) ======= -->
+  <header id="topbar" class="hidden">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✈</span>
+      <span class="brand-name" data-i18n="title">苍穹航线</span>
+      <span class="brand-sub">SKYWARD COURIER</span>
+    </div>
+    <nav id="topnav">
+      <button data-nav="home" data-i18n="nav_home">主页</button>
+      <button data-nav="fly" data-i18n="nav_fly">出航</button>
+      <button data-nav="hangar" data-i18n="nav_hangar">机库图鉴</button>
+      <button data-nav="maps" data-i18n="nav_maps">地图航线</button>
+      <button data-nav="achieve" data-i18n="nav_achieve">成就</button>
+      <button data-nav="stats" data-i18n="nav_stats">统计</button>
+      <button data-nav="settings" data-i18n="nav_settings">设置</button>
+    </nav>
+    <div class="topbar-right">
+      <span id="pilot-chip"></span>
+      <button id="lang-btn" title="Language">EN</button>
+      <button id="sound-btn" title="Sound">🔊</button>
+    </div>
+  </header>
+
+  <!-- ======= screens ======= -->
+  <main id="screens" class="hidden">
+    <section id="screen-home" class="screen"></section>
+    <section id="screen-fly" class="screen hidden"></section>
+    <section id="screen-hangar" class="screen hidden"></section>
+    <section id="screen-maps" class="screen hidden"></section>
+    <section id="screen-achieve" class="screen hidden"></section>
+    <section id="screen-stats" class="screen hidden"></section>
+    <section id="screen-settings" class="screen hidden"></section>
+    <section id="screen-tutorial" class="screen hidden"></section>
+  </main>
+
+  <!-- ======= in-flight overlays ======= -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="panel pause-panel">
+      <h2 data-i18n="paused">已暂停</h2>
+      <div id="pause-info"></div>
+      <div class="btn-col">
+        <button id="btn-resume" class="primary" data-i18n="resume">继续飞行</button>
+        <button id="btn-restart" data-i18n="restart">重新开始 (R)</button>
+        <button id="btn-quit" data-i18n="quit_to_menu">返回菜单</button>
+      </div>
+      <div id="pause-controls" class="controls-table"></div>
+    </div>
+  </div>
+
+  <div id="result-overlay" class="overlay hidden">
+    <div class="panel result-panel">
+      <h2 id="result-title"></h2>
+      <div id="result-stars"></div>
+      <div id="result-body"></div>
+      <div class="btn-row">
+        <button id="btn-again" class="primary" data-i18n="fly_again">再飞一次</button>
+        <button id="btn-next" data-i18n="next_route">下一条航线</button>
+        <button id="btn-result-menu" data-i18n="back_menu">返回菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box"></div>
+  <div id="briefing" class="hidden"></div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/save.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/world.js"></script>
+<script src="js/render.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/menus.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
